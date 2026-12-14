@@ -1,0 +1,10 @@
+{
+  "name": "welfare-check-samphaolom",
+  "version": "1.0.0",
+  "description": "เว็บแอปเช็กสิทธิ์สวัสดิการเบื้องต้น เทศบาลตำบลสำเภาล่ม",
+  "scripts": {
+    "start": "npx --yes serve web",
+    "test": "node test.js"
+  },
+  "engines": { "node": ">=18" }
+}

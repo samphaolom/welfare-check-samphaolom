@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เช็กสิทธิ์สวัสดิการ เทศบาลตำบลสำเภาล่ม</title>
+<meta name="claude:search" content="เช็กสิทธิ์สวัสดิการ เทศบาลตำบลสำเภาล่ม เว็บแอปตรวจสิทธิ์สวัสดิการเบื้องต้น เริ่มจากหน้าต้อนรับ แล้วตอบคำถามทีละข้อด้วยการ์ดภาพประกอบ ใส่อายุด้วยปุ่มบวกลบ แล้วได้ผลเป็นบัตรสิทธิ์พร้อมยอดเงิน เช็กลิสต์เอกสาร และที่ยื่น ส่วนหัวเป็นภาพถ่ายจริงของสำนักงานเทศบาล นายกเทศมนตรี วัด โบสถ์ มัสยิด และหมู่บ้านโปรตุเกสในตำบล เปลี่ยนวนกัน ใช้สีน้ำเงินกับเหลืองทอง">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.webp">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#1b4f9c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: เป็นมิตร อบอุ่น แต่ภูมิฐานพอให้เห็นว่าเป็นบริการของเทศบาล
+   IDEA: เรือสำเภาจากตราเทศบาล ล่องผ่านชุมชน 3 ศาสนา พาสิทธิ์มาถึงบ้าน / ผลลัพธ์เป็น "บัตรสิทธิ์" แบบบัตรคิว
+   PICTURE: ภาพถ่ายจริง วัด-โบสถ์-มัสยิด เปลี่ยนวนพร้อมซูมช้า + ภาพประกอบทุกคำถาม
+   COLOUR+TYPE: น้ำเงิน #1b4f9c + เหลืองทอง #ffc03d + ฟ้าอ่อน (ธีม ทต.สำเภาล่ม) / Sarabun + IBM Plex Sans Thai Looped
+   LAYOUT: แอปคอลัมน์เดียว 560px การ์ดลอยทับขอบฉาก */
+:root{color-scheme:light dark;--bg:light-dark(#eef3fa,#0a1222);--card:light-dark(#fff,#111c33);--soft:light-dark(#f4f7fc,#17233d);--ink:light-dark(#0f1b33,#eaf0fb);--mut:light-dark(#5a6680,#9eaccb);--blue:light-dark(#1b4f9c,#8db8ff);--sky:light-dark(#dceafd,#1c2f52);--gold:#ffc03d;--golddk:light-dark(#b67d00,#ffc03d);--line:light-dark(#e1e8f3,#243457);--sh:0 18px 40px -20px light-dark(rgba(27,79,156,.45),rgba(0,0,0,.7))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(circle at 20% 0,color-mix(in srgb,var(--blue) 7%,transparent),transparent 50%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='24'%3E%3Cpath d='M0 12q15-10 30 0t30 0' fill='none' stroke='%231b4f9c' stroke-opacity='.05' stroke-width='2'/%3E%3C/svg%3E"),var(--bg);color:var(--ink);font:16px/1.55 Sarabun,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.q,.num{font-family:"IBM Plex Sans Thai Looped",Sarabun,sans-serif}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;color:#fff;border-top:5px solid var(--gold);background:#1450c8}
+.in{position:absolute;z-index:3;left:0;right:0;top:0;max-width:560px;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.emb{flex:none;width:68px;height:68px;filter:drop-shadow(0 4px 10px rgba(5,20,60,.45));transition:width .4s,height .4s}
+.hero h1{margin:0;text-shadow:0 2px 10px rgba(5,20,60,.65);font-size:clamp(21px,6.2vw,30px);line-height:1.12;font-weight:700;text-shadow:0 2px 0 rgba(5,25,80,.35)}
+.hero h1{white-space:nowrap}.hero h1 span{display:inline}.hero h1 b{display:inline;color:var(--gold)}
+.org{display:inline-block;margin:6px 0 0;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:rgba(8,40,130,.45);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(4px)}
+.org{white-space:nowrap}
+.photos{position:relative;height:clamp(250px,62vw,320px);transition:height .45s}
+.slides,.sl{position:absolute;inset:0}
+.sl{background-size:cover;background-position:var(--pos);opacity:0;animation:show 36s infinite}
+.sl:nth-child(2){animation-delay:6s}.sl:nth-child(3){animation-delay:12s}.sl:nth-child(4){animation-delay:18s}.sl:nth-child(5){animation-delay:24s}.sl:nth-child(6){animation-delay:30s}
+@keyframes show{0%{opacity:0;transform:scale(1.1)}3%{opacity:1}16.7%{opacity:1}19.7%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+.photos::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,40,130,.78) 0%,rgba(8,40,130,.3) 32%,rgba(8,40,130,0) 48%);pointer-events:none}
+.cap{position:absolute;z-index:2;left:14px;bottom:26px;height:28px;transition:opacity .3s}
+.cap span{position:absolute;left:0;white-space:nowrap;font-size:13px;font-weight:600;padding:5px 11px;border-radius:99px;background:rgba(10,40,110,.6);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.3);opacity:0;animation:show 36s infinite}
+.cap span:nth-child(2){animation-delay:6s}.cap span:nth-child(3){animation-delay:12s}.cap span:nth-child(4){animation-delay:18s}.cap span:nth-child(5){animation-delay:24s}.cap span:nth-child(6){animation-delay:30s}
+.cap span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:6px;vertical-align:1px}
+.edge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:20px;z-index:2}
+
+body.compact .photos{height:150px}body.compact .cap,body.compact .edge{opacity:0}
+body.compact .emb{width:54px;height:54px}
+
+@media (prefers-reduced-motion:reduce){.sl:first-child,.cap span:first-child{opacity:1}}
+@media(max-width:340px){.org{font-size:12px;padding:3px 8px}.mayor b{font-size:12px}.emb{width:52px;height:52px}}
+@keyframes bob{50%{transform:translateY(-3px) rotate(-1.2deg)}}
+</style>
+<header class="hero">
+<div class="photos">
+<div class="in"><img class="emb" src="logo.webp" width="68" height="68" alt="ตราเทศบาลตำบลสำเภาล่ม"><div><h1><span>เช็กสิทธิ์</span><b>สวัสดิการ</b></h1><p class="org">เทศบาลตำบลสำเภาล่ม</p></div></div>
+<div class="slides" aria-hidden="true">
+  <div class="sl" style="background-image:url(bg-office.webp);--pos:55% 45%"></div>
+  <div class="sl" style="background-image:url(bg-mayor.webp);--pos:0% 30%"></div>
+  <div class="sl" style="background-image:url(bg-prang.webp);--pos:50% 30%"></div>
+  <div class="sl" style="background-image:url(bg-church.webp);--pos:40% 35%"></div>
+  <div class="sl" style="background-image:url(bg-mosque.webp);--pos:50% 30%"></div>
+  <div class="sl" style="background-image:url(bg-portuguese.webp);--pos:50% 45%"></div>
+</div>
+<div class="cap" aria-hidden="true"><span>สำนักงานเทศบาลตำบลสำเภาล่ม</span><span>นายสมเกียรติ พิทักษ์ นายกเทศมนตรี</span><span>ปรางค์วัดพุทไธศวรรย์</span><span>วัดนักบุญยอแซฟ</span><span>มัสยิดอิสลามวัฒนา</span><span>หมู่บ้านโปรตุเกส</span></div>
+<svg class="edge" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12q50-10 100 0t100 0 100 0 100 0v8H0z" fill="var(--bg)"/></svg>
+</div>
+</header>
+
+<style>
+main{max-width:560px;margin:-14px auto 0;padding:0 14px 40px;position:relative;z-index:3}
+.card{background:var(--card);border-radius:24px;padding:22px;box-shadow:var(--sh);border:1px solid var(--line)}
+.enter{animation:in .4s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{opacity:0;transform:translateY(14px) scale(.99)}}
+.bar{margin:0 0 14px;font-size:13px;color:var(--mut);font-weight:600}
+.bar .lab{display:flex;justify-content:space-between;margin-bottom:4px}
+.riv{position:relative;height:30px}
+.riv .w{position:absolute;left:0;right:0;bottom:4px;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.riv .w b{display:block;height:100%;width:var(--p);background:repeating-linear-gradient(90deg,#5fb0ec 0 10px,#8fd3f0 10px 20px);border-radius:8px;transition:width .6s cubic-bezier(.3,.8,.3,1);animation:flow 1.2s linear infinite}
+@keyframes flow{to{background-position:20px 0}}
+.riv .sb{position:absolute;bottom:6px;left:clamp(0px,calc(var(--p) - 14px),calc(100% - 28px));width:28px;height:26px;transition:left .6s cubic-bezier(.3,.8,.3,1)}
+.riv .sb svg{width:100%;height:100%;animation:bob 2.6s ease-in-out infinite}
+.riv .flag{position:absolute;right:-2px;bottom:4px;font-size:16px;line-height:1}
+.welcome h2{margin:0;padding-top:4px;font-size:26px;line-height:1.35;text-wrap:balance}.welcome h2 b{color:var(--blue)}
+.welcome>p{margin:8px 0 18px;color:var(--mut)}
+.perk{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--soft);margin-bottom:8px}
+.perk .ic{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center}.perk .ic svg{width:28px;height:28px}
+.perk b{display:block;font-size:15px}.perk span{font-size:13px;color:var(--mut)}
+.perk .num{margin-left:auto;font-size:15px;font-weight:700;color:var(--blue);white-space:nowrap}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;margin-top:16px;border:0;border-radius:16px;background:linear-gradient(180deg,#ffd15e,#ffb81f);color:#0f1b33;font-weight:700;font-size:18px;cursor:pointer;box-shadow:0 10px 22px -10px #d99600,inset 0 -2px 0 rgba(0,0,0,.08);transition:transform .12s}
+.cta{position:relative;overflow:hidden}.cta::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.cta:active{transform:scale(.98)}
+.trust{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:12px;font-size:13px;color:var(--mut)}
+.trust span::before{content:"✓ ";color:var(--blue);font-weight:700}
+</style>
+<main>
+  <div class="card" id="step" aria-live="polite"></div>
+  <div class="nav"><button class="link" id="back">← ย้อนกลับ</button><button class="link" id="restart">เริ่มใหม่</button></div>
+
+<style>
+.qh{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.orn{display:block;width:100%;height:14px;margin:0 0 16px}
+.qart{flex:none;width:66px;height:66px;border-radius:20px;background:var(--sky);display:grid;place-items:center}.qart svg{width:44px;height:44px}
+.q{font-size:21px;line-height:1.4;margin:0;text-wrap:balance}
+.hint{color:var(--mut);font-size:14px;margin:3px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));gap:10px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:112px;padding:14px 10px;border-radius:18px;border:1.5px solid var(--line);background:var(--soft);cursor:pointer;font-weight:600;font-size:16px;text-align:center;transition:transform .15s,border-color .15s,box-shadow .15s,background .15s}
+.ph{color:var(--blue)}.ph path[opacity]{fill:var(--gold);opacity:.6}
+.ph.w{color:#fff}.ph.w path[opacity]{fill:var(--gold);opacity:.75}
+.tile[data-k=no] .ph{color:#8b95a9}.tile[data-k=unsure] .ph{color:var(--golddk)}
+.tile .ill{position:relative;width:68px;height:68px;display:grid;place-items:center}
+.tile .ill::before{content:"";position:absolute;inset:4px;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;background:var(--sky);transition:transform .3s}
+.tile .ill::after{content:"";position:absolute;left:16px;right:16px;bottom:2px;height:6px;border-radius:50%;background:rgba(15,27,51,.12);filter:blur(2px)}
+.tile svg{position:relative;width:46px;height:46px;transition:transform .2s;z-index:1}
+.tile:hover .ill::before{transform:rotate(18deg) scale(1.06);background:color-mix(in srgb,var(--gold) 30%,var(--sky))}
+.tile{box-shadow:0 1px 0 var(--line),0 6px 14px -12px rgba(15,27,51,.4)}
+.tile:hover{border-color:var(--blue);background:var(--card);box-shadow:0 10px 24px -16px var(--blue);transform:translateY(-2px)}
+.tile:hover svg{transform:scale(1.08)}
+.tile.pick{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--card))}
+.age{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px 0 6px}
+.step{flex:none;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:var(--soft);font-size:26px;font-weight:600;cursor:pointer;color:var(--blue)}
+.age input{width:4.2ch;text-align:center;font:700 48px/1 "IBM Plex Sans Thai Looped",Sarabun,sans-serif;border:0;border-bottom:3px solid var(--gold);background:none;padding:4px 0;-moz-appearance:textfield}
+.age input::-webkit-inner-spin-button{appearance:none}
+.unit{display:flex;justify-content:center;margin:10px 0 14px}
+.seg{display:inline-flex;background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:3px}
+.seg label{position:relative}.seg input{position:absolute;opacity:0}
+.seg span{display:grid;place-items:center;min-height:42px;padding:0 20px;border-radius:11px;cursor:pointer;font-weight:600}
+.seg input:checked+span{background:var(--blue);color:#fff}.seg input:focus-visible+span{outline:3px solid var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:none;cursor:pointer;font-weight:600;color:var(--mut)}
+.chip:hover{border-color:var(--blue);color:var(--blue)}
+.err{color:#d23b2a;font-size:14px;text-align:center;margin:8px 0 0;min-height:1.4em}
+.nav{display:flex;justify-content:space-between;margin-top:8px}
+.link{background:none;border:0;color:var(--blue);font-weight:600;cursor:pointer;padding:10px 6px;min-height:44px;font-size:15px}
+</style>
+
+<style>
+.hero2{position:relative;overflow:hidden;border-radius:20px;padding:18px;color:#fff;background:linear-gradient(135deg,#173f82,#2f74cf)}
+.hero2.none{background:linear-gradient(135deg,#46536e,#6b7a97)}
+.hero2::before,.hero2::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero2::before{width:180px;height:180px;right:-50px;top:-70px}.hero2::after{width:110px;height:110px;right:40px;bottom:-60px;background:rgba(255,192,61,.18)}
+.hero2 p{position:relative;margin:0;font-size:14px;opacity:.92;padding-right:64px}
+.hero2 .big{position:relative;font-size:44px;font-weight:700;line-height:1.05;color:var(--gold);margin-top:4px}.hero2 .big small{font-size:15px;color:#fff;opacity:.85;font-weight:500}
+.hero2 .who{position:absolute;right:16px;top:16px;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.14);display:grid;place-items:center}.hero2 .who svg{width:34px;height:34px}
+.ticket{margin:14px 0;border-radius:18px;background:linear-gradient(var(--soft),var(--soft)) padding-box,linear-gradient(135deg,#ffe08a,#ffc03d 30%,#fff3c4 50%,#e0a21f 70%,#ffd76b) border-box;border:2px solid transparent;box-shadow:0 14px 30px -22px rgba(15,27,51,.6);overflow:hidden;animation:in .45s cubic-bezier(.2,.8,.2,1) backwards}
+.ticket .hd{display:flex;align-items:center;gap:12px;padding:14px 16px;color:#fff}
+.ticket .hd svg{flex:none;width:36px;height:36px}
+.ticket h3{margin:0;font-size:17px;line-height:1.25}.ticket .tag{font-size:12px;opacity:.85}
+.ticket .amt{margin-left:auto;text-align:right;font:700 26px/1 "IBM Plex Sans Thai Looped",Sarabun,sans-serif;white-space:nowrap}.ticket .amt small{display:block;font:500 12px Sarabun,sans-serif;opacity:.85;margin-top:3px}
+.perf{height:16px;position:relative;background:radial-gradient(circle at 0 50%,var(--card) 8px,transparent 8.5px),radial-gradient(circle at 100% 50%,var(--card) 8px,transparent 8.5px)}
+.perf::after{content:"";position:absolute;left:16px;right:16px;top:50%;border-top:2px dashed var(--line)}
+.ticket .bd{padding:2px 16px 16px}
+.ticket h4{display:flex;justify-content:space-between;margin:6px 0 4px;font-size:13px;color:var(--mut);font-weight:600}
+.meter{height:5px;border-radius:5px;background:var(--line);overflow:hidden;margin-bottom:4px}.meter b{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.docs label{display:flex;gap:10px;align-items:center;min-height:42px;cursor:pointer;border-bottom:1px solid var(--line)}
+.docs label:last-child{border:0}
+.docs input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.docs .done{text-decoration:line-through;color:var(--mut)}
+.place{display:flex;gap:8px;font-size:15px;margin-top:4px}.place svg{flex:none;width:18px;height:18px;margin-top:3px}
+.note{display:flex;gap:8px;background:var(--card);border-radius:12px;padding:9px 11px;font-size:14px;margin-top:8px}.note b{color:var(--golddk)}
+.extra{display:inline-block;font-size:13px;background:color-mix(in srgb,var(--gold) 22%,var(--card));color:var(--ink);border-radius:8px;padding:3px 8px;margin:10px 0 2px}
+.soon,.ask{border-radius:16px;padding:14px;margin:12px 0;font-size:15px}
+.soon{background:color-mix(in srgb,var(--gold) 14%,var(--card));border:1.5px dashed var(--gold)}
+.ask{background:var(--soft);color:var(--mut)}
+.cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}.cf i{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:#0f1b33;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.foot{font-size:13px;color:var(--mut);margin:14px 4px 0;line-height:1.5}
+</style>
+  <p class="foot">ต้นแบบเพื่อทดสอบระบบ ข้อมูลสวัสดิการอ้างอิงข่าวและประกาศ ณ ปลายปี 2569 ต้องให้กองสวัสดิการเทศบาลตรวจทานก่อนใช้จริง · ระบบไม่เก็บคำตอบของคุณ</p>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="rules.js"></script>
+<script>
+{
+// ===== ไอคอน: Phosphor Icons (MIT License, Copyright (c) 2023 Phosphor Icons) https://phosphoricons.com =====
+const B="var(--blue)",G="#ffc03d",GD="#e0a21f";
+const I={
+ mini:`<svg viewBox="0 0 28 26"><path d="M12 18q-4-7 0-14h-5q-3 7 5 14z" fill="#1a347f"/><path d="M17 18q-4-8 0-16h4q5 8-4 16z" fill="#2c56c6"/><rect x="15.6" y="1" width="1.4" height="18" fill="#5b3a1c"/><path d="M17 1l5 2-5 2z" fill="#e8312a"/><path d="M3 18h22l-4 6H7z" fill="#ffc03d" stroke="#b67d00" stroke-width=".8"/></svg>`,
+ self:`<svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M192,96a64,64,0,1,1-64-64A64,64,0,0,1,192,96Z" opacity="0.2"/><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></svg>`,
+ parent:`<svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M136,108A52,52,0,1,1,84,56,52,52,0,0,1,136,108Z" opacity="0.2"/><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"/></svg>`,
+ child:`<svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path d="M92,140a12,12,0,1,1,12-12A12,12,0,0,1,92,140Zm72-24a12,12,0,1,0,12,12A12,12,0,0,0,164,116Zm-12.27,45.23a45,45,0,0,1-47.46,0,8,8,0,0,0-8.54,13.54,61,61,0,0,0,64.54,0,8,8,0,0,0-8.54-13.54ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88.11,88.11,0,0,0-84.09-87.91C120.32,56.38,120,71.88,120,72a8,8,0,0,0,16,0,8,8,0,0,1,16,0,24,24,0,0,1-48,0c0-.73.13-14.3,8.46-30.63A88,88,0,1,0,216,128Z"/></svg>`,
+ home:`<svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,116.69V216H152V152H104v64H40V116.69l82.34-82.35a8,8,0,0,1,11.32,0Z" opacity="0.2"/><path d="M240,208H224V136l2.34,2.34A8,8,0,0,0,237.66,127L139.31,28.68a16,16,0,0,0-22.62,0L18.34,127a8,8,0,0,0,11.32,11.31L32,136v72H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM48,120l80-80,80,80v88H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48Zm96,88H112V160h32Z"/></svg>`,
+ cake:`<svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M104,48c0-24,24-40,24-40s24,16,24,40a24,24,0,0,1-48,0ZM208,96H48a16,16,0,0,0-16,16v23.33c0,17.44,13.67,32.18,31.1,32.66A32,32,0,0,0,96,136a32,32,0,0,0,64,0,32,32,0,0,0,32.9,32c17.43-.48,31.1-15.22,31.1-32.66V112A16,16,0,0,0,208,96Z" opacity="0.2"/><path d="M232,112a24,24,0,0,0-24-24H136V79a32.06,32.06,0,0,0,24-31c0-28-26.44-45.91-27.56-46.66a8,8,0,0,0-8.88,0C122.44,2.09,96,20,96,48a32.06,32.06,0,0,0,24,31v9H48a24,24,0,0,0-24,24v23.33a40.84,40.84,0,0,0,8,24.24V200a24,24,0,0,0,24,24H200a24,24,0,0,0,24-24V159.57a40.84,40.84,0,0,0,8-24.24ZM112,48c0-13.57,10-24.46,16-29.79,6,5.33,16,16.22,16,29.79a16,16,0,0,1-32,0ZM40,112a8,8,0,0,1,8-8H208a8,8,0,0,1,8,8v23.33c0,13.25-10.46,24.31-23.32,24.66A24,24,0,0,1,168,136a8,8,0,0,0-16,0,24,24,0,0,1-48,0,8,8,0,0,0-16,0,24,24,0,0,1-24.68,24C50.46,159.64,40,148.58,40,135.33Zm160,96H56a8,8,0,0,1-8-8V172.56A38.77,38.77,0,0,0,62.88,176a39.69,39.69,0,0,0,29-11.31A40.36,40.36,0,0,0,96,160a40,40,0,0,0,64,0,40.36,40.36,0,0,0,4.13,4.67A39.67,39.67,0,0,0,192,176c.38,0,.76,0,1.14,0A38.77,38.77,0,0,0,208,172.56V200A8,8,0,0,1,200,208Z"/></svg>`,
+ access:`<svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,48a24,24,0,1,1-24-24A24,24,0,0,1,128,48Z" opacity="0.2"/><path d="M255.59,189.47a8,8,0,0,0-10.12-5.06l-17.42,5.81-28.9-57.8A8,8,0,0,0,192,128H112V104h56a8,8,0,0,0,0-16H112V79a32,32,0,1,0-16,0V89.81A72,72,0,0,0,112,232c33.52,0,63.69-22.71,71.75-54a8,8,0,1,0-15.5-4C162.09,198,137.91,216,112,216A56,56,0,0,1,96,106.34V136a8,8,0,0,0,8,8h83.05l29.79,59.58a8,8,0,0,0,9.69,4l24-8A8,8,0,0,0,255.59,189.47ZM88,48a16,16,0,1,1,16,16A16,16,0,0,1,88,48Z"/></svg>`,
+ card:`<svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,48H40a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H216a8,8,0,0,0,8-8V56A8,8,0,0,0,216,48ZM96,144a24,24,0,1,1,24-24A24,24,0,0,1,96,144Z" opacity="0.2"/><path d="M200,112a8,8,0,0,1-8,8H152a8,8,0,0,1,0-16h40A8,8,0,0,1,200,112Zm-8,24H152a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm40-80V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56ZM216,200V56H40V200H216Zm-80.26-34a8,8,0,1,1-15.5,4c-2.63-10.26-13.06-18-24.25-18s-21.61,7.74-24.25,18a8,8,0,1,1-15.5-4,39.84,39.84,0,0,1,17.19-23.34,32,32,0,1,1,45.12,0A39.76,39.76,0,0,1,135.75,166ZM96,136a16,16,0,1,0-16-16A16,16,0,0,0,96,136Z"/></svg>`,
+ coins:`<svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,132c0,19.88-35.82,36-80,36-19.6,0-37.56-3.17-51.47-8.44h0C146.76,156.85,176,142,176,124V96.72h0C212.52,100.06,240,114.58,240,132ZM176,84c0-19.88-35.82-36-80-36S16,64.12,16,84s35.82,36,80,36S176,103.88,176,84Z" opacity="0.2"/><path d="M184,89.57V84c0-25.08-37.83-44-88-44S8,58.92,8,84v40c0,20.89,26.25,37.49,64,42.46V172c0,25.08,37.83,44,88,44s88-18.92,88-44V132C248,111.3,222.58,94.68,184,89.57ZM232,132c0,13.22-30.79,28-72,28-3.73,0-7.43-.13-11.08-.37C170.49,151.77,184,139,184,124V105.74C213.87,110.19,232,122.27,232,132ZM72,150.25V126.46A183.74,183.74,0,0,0,96,128a183.74,183.74,0,0,0,24-1.54v23.79A163,163,0,0,1,96,152,163,163,0,0,1,72,150.25Zm96-40.32V124c0,8.39-12.41,17.4-32,22.87V123.5C148.91,120.37,159.84,115.71,168,109.93ZM96,56c41.21,0,72,14.78,72,28s-30.79,28-72,28S24,97.22,24,84,54.79,56,96,56ZM24,124V109.93c8.16,5.78,19.09,10.44,32,13.57v23.37C36.41,141.4,24,132.39,24,124Zm64,48v-4.17c2.63.1,5.29.17,8,.17,3.88,0,7.67-.13,11.39-.35A121.92,121.92,0,0,0,120,171.41v23.46C100.41,189.4,88,180.39,88,172Zm48,26.25V174.4a179.48,179.48,0,0,0,24,1.6,183.74,183.74,0,0,0,24-1.54v23.79a165.45,165.45,0,0,1-48,0Zm64-3.38V171.5c12.91-3.13,23.84-7.79,32-13.57V172C232,180.39,219.59,189.4,200,194.87Z"/></svg>`,
+ wallet:`<svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,80V192a8,8,0,0,1-8,8H56a16,16,0,0,1-16-16V56A16,16,0,0,0,56,72H216A8,8,0,0,1,224,80Z" opacity="0.2"/><path d="M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm0,128H56a8,8,0,0,1-8-8V78.63A23.84,23.84,0,0,0,56,80H216Zm-48-60a12,12,0,1,1,12,12A12,12,0,0,1,168,132Z"/></svg>`,
+ yes:`<svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>`,
+ no:`<svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path d="M165.66,101.66,139.31,128l26.35,26.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>`,
+ unsure:`<svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>`,
+ pin:`<svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24a80,80,0,0,0-80,80c0,72,80,128,80,128s80-56,80-128A80,80,0,0,0,128,24Zm0,112a32,32,0,1,1,32-32A32,32,0,0,1,128,136Z" opacity="0.2"/><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></svg>`,
+ elderlyW:`<svg class="ph w" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M176,48a24,24,0,1,1-24-24A24,24,0,0,1,176,48Z" opacity="0.2"/><path d="M152,80a32,32,0,1,0-32-32A32,32,0,0,0,152,80Zm0-48a16,16,0,1,1-16,16A16,16,0,0,1,152,32Zm64,112a8,8,0,0,1-8,8c-35.31,0-52.95-17.81-67.12-32.12-2.74-2.77-5.36-5.4-8-7.84l-13.43,30.88,37.2,26.57A8,8,0,0,1,160,176v56a8,8,0,0,1-16,0V180.12l-31.07-22.2L79.34,235.19A8,8,0,0,1,72,240a7.84,7.84,0,0,1-3.19-.67,8,8,0,0,1-4.15-10.52l54.08-124.37c-9.31-1.65-20.92,1.2-34.7,8.58a163.88,163.88,0,0,0-30.57,21.77,8,8,0,0,1-10.95-11.66c2.5-2.35,61.69-57.22,98.72-25.08,3.83,3.32,7.48,7,11,10.58C166.19,122.7,179.36,136,208,136A8,8,0,0,1,216,144Z"/></svg>`,
+ accessW:`<svg class="ph w" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,48a24,24,0,1,1-24-24A24,24,0,0,1,128,48Z" opacity="0.2"/><path d="M255.59,189.47a8,8,0,0,0-10.12-5.06l-17.42,5.81-28.9-57.8A8,8,0,0,0,192,128H112V104h56a8,8,0,0,0,0-16H112V79a32,32,0,1,0-16,0V89.81A72,72,0,0,0,112,232c33.52,0,63.69-22.71,71.75-54a8,8,0,1,0-15.5-4C162.09,198,137.91,216,112,216A56,56,0,0,1,96,106.34V136a8,8,0,0,0,8,8h83.05l29.79,59.58a8,8,0,0,0,9.69,4l24-8A8,8,0,0,0,255.59,189.47ZM88,48a16,16,0,1,1,16,16A16,16,0,0,1,88,48Z"/></svg>`,
+ babyW:`<svg class="ph w" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path d="M92,140a12,12,0,1,1,12-12A12,12,0,0,1,92,140Zm72-24a12,12,0,1,0,12,12A12,12,0,0,0,164,116Zm-12.27,45.23a45,45,0,0,1-47.46,0,8,8,0,0,0-8.54,13.54,61,61,0,0,0,64.54,0,8,8,0,0,0-8.54-13.54ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88.11,88.11,0,0,0-84.09-87.91C120.32,56.38,120,71.88,120,72a8,8,0,0,0,16,0,8,8,0,0,1,16,0,24,24,0,0,1-48,0c0-.73.13-14.3,8.46-30.63A88,88,0,1,0,216,128Z"/></svg>`
+};
+
+// ===== Rule Engine อยู่ในไฟล์ rules.js (ใช้ร่วมกับชุดทดสอบ) =====
+const {PLACE,RULES,evaluate}=window.WelfareRules;
+
+// ===== คำถาม =====
+const WHO={self:["ตัวเอง","self"],parent:["พ่อหรือแม่","parent"],child:["ลูกหรือหลาน","child"],other:["คนอื่นในบ้าน","home"]};
+const YN=(y,n)=>[[true,y,"yes"],[false,n,"no"]];
+const STEPS=[
+ {key:"who",art:"home",q:"จะเช็กสิทธิ์ให้ใคร?",hint:"เช็กให้คนในบ้านได้ทีละคน",opts:Object.entries(WHO).map(([k,[l,i]])=>[k,l,i])},
+ {key:"age",art:"cake",q:p=>`${WHO[p.who][0]}อายุเท่าไหร่?`,type:"age"},
+ {key:"has_disability_card",art:"access",q:"มีบัตรประจำตัวคนพิการไหม?",opts:YN("มีบัตร","ไม่มี")},
+ {key:"has_state_welfare_card",art:"card",q:"มีบัตรสวัสดิการแห่งรัฐไหม?",hint:"หรือที่เรียกกันว่า \"บัตรคนจน\"",
+  opts:[...YN("มี","ไม่มี"),[undefined,"ไม่แน่ใจ","unsure"]],show:p=>p.has_disability_card===true&&p.age>=18},
+ {key:"receiving_elderly",art:"wallet",q:"ตอนนี้ได้เบี้ยผู้สูงอายุอยู่แล้วหรือยัง?",opts:[[false,"ยังไม่เคยได้","no"],[true,"ได้อยู่แล้ว","yes"]],show:p=>p.age>=60},
+ {key:"low_household_income",art:"coins",q:"รายได้คนในบ้านเฉลี่ยไม่เกินคนละ 100,000 บาทต่อปี?",
+  hint:"ประมาณคนละไม่เกิน 8,300 บาทต่อเดือน",opts:[...YN("ไม่เกิน","เกิน"),[undefined,"ไม่แน่ใจ","unsure"]],show:p=>p.age<6}
+];
+let P={},hist=[],started=false;
+const $=id=>document.getElementById(id),stepEl=$("step");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const baht=n=>n.toLocaleString("th-TH");
+const visible=()=>STEPS.filter(s=>!s.show||s.show(P));
+const current=()=>visible().find(s=>!(s.key in P));
+const ORN=`<svg class="orn" viewBox="0 0 320 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7h130M190 7h130" stroke="#ffc03d" stroke-width="1.4"/><path d="M160 1l6 6-6 6-6-6z" fill="#ffc03d"/><path d="M146 7q-6-6-12 0q6 6 12 0zM174 7q6-6 12 0q-6 6-12 0z" fill="none" stroke="#ffc03d" stroke-width="1.4"/><circle cx="130" cy="7" r="2" fill="#ffc03d"/><circle cx="190" cy="7" r="2" fill="#ffc03d"/></svg>`;
+const W=x=>x.replace('class="ph"','class="ph w"');
+const head=(art,q,hint)=>`<div class="qh"><div class="qart">${I[art]}</div><div><h2 class="q">${esc(q)}</h2>${hint?`<p class="hint">${esc(hint)}</p>`:""}</div></div>${ORN}`;
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),1800)};
+
+function animate(){stepEl.classList.remove("enter");void stepEl.offsetWidth;stepEl.classList.add("enter")}
+function render(){
+  animate();
+  document.body.classList.toggle("compact",started);
+  $("back").style.visibility=started?"visible":"hidden";
+  $("restart").style.visibility=hist.length?"visible":"hidden";
+  if(!started)return welcome();
+  const vs=visible(),cur=current(),done=vs.filter(s=>s.key in P).length;
+  const pct=cur?Math.round(done/vs.length*100):100;
+  const bar=`<div class="bar"><div class="lab"><span>${cur?`ข้อ ${done+1} จาก ${vs.length}`:"ถึงท่าแล้ว! ผลการเช็กสิทธิ์"}</span><span>${pct}%</span></div><div class="riv" style="--p:${pct}%"><div class="w"><b></b></div><div class="sb">${I.mini}</div></div></div>`;
+  if(!cur)return result(bar);
+  const q=typeof cur.q==="function"?cur.q(P):cur.q;
+  if(cur.type==="age"){
+    const v=P._age??"";
+    stepEl.innerHTML=bar+head(cur.art,q,"กดปุ่ม + − หรือพิมพ์ตัวเลข")+`
+      <form id="af"><div class="age"><button type="button" class="step" data-d="-1" aria-label="ลดอายุ">−</button>
+      <input id="ai" type="number" inputmode="numeric" min="0" max="120" value="${esc(v)}" placeholder="0" aria-label="อายุ">
+      <button type="button" class="step" data-d="1" aria-label="เพิ่มอายุ">+</button></div>
+      <div class="unit"><div class="seg" role="radiogroup" aria-label="หน่วย"><label><input type="radio" name="u" value="y" checked><span>ปี</span></label><label><input type="radio" name="u" value="m"><span>เดือน (เด็กเล็ก)</span></label></div></div>
+      <div class="chips">${[1,5,60,65,70,80].map(n=>`<button type="button" class="chip" data-n="${n}">${n} ปี</button>`).join("")}</div>
+      <p class="err" id="ae"></p><button class="cta">ถัดไป →</button></form>`;
+    const ai=$("ai");
+    stepEl.querySelectorAll(".step").forEach(b=>b.addEventListener("click",()=>{ai.value=Math.max(0,Math.min(120,(Number(ai.value)||0)+Number(b.dataset.d)))}));
+    stepEl.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{ai.value=b.dataset.n;stepEl.querySelector("input[value=y]").checked=true}));
+    $("af").addEventListener("submit",e=>{e.preventDefault();const raw=ai.value,n=Number(raw);
+      if(raw===""||!Number.isFinite(n)||n<0||n>120){$("ae").textContent="ใส่อายุเป็นตัวเลข 0–120";return}
+      const m=stepEl.querySelector("input[name=u]:checked").value==="m";answer("age",m?Math.floor(n/12):Math.floor(n))});
+  }else{
+    stepEl.innerHTML=bar+head(cur.art,q,cur.hint)+`<div class="tiles">${cur.opts.map(([,l,ic],i)=>
+      `<button class="tile" data-i="${i}" data-k="${ic}"><span class="ill">${I[ic]}</span><span>${esc(l)}</span></button>`).join("")}</div>`;
+    stepEl.querySelectorAll(".tile").forEach(b=>b.addEventListener("click",()=>{b.classList.add("pick");setTimeout(()=>answer(cur.key,cur.opts[b.dataset.i][0]),160)}));
+  }
+}
+function welcome(){
+  stepEl.innerHTML=`<div class="welcome"><h2>รู้สิทธิ์ครบ <b>ไม่ตกหล่น</b></h2>${ORN.replace('class="orn"','class="orn" style="margin:10px 0 0"')}
+    <p>ตอบคำถามง่ายๆ 3–5 ข้อ แล้วรู้เลยว่าคนในบ้านน่าจะได้สวัสดิการอะไร เดือนละเท่าไหร่ และต้องเตรียมเอกสารอะไร</p>
+    ${RULES.map(r=>`<div class="perk"><div class="ic" style="background:${r.color}">${I[r.icon]}</div><div><b>${esc(r.name)}</b><span>${esc(r.tag)}</span></div><span class="num">${r.range} ฿</span></div>`).join("")}
+    <button class="cta" id="go">เริ่มเช็กสิทธิ์ →</button>
+    <div class="trust"><span>ไม่ต้องใช้เลขบัตรประชาชน</span><span>ไม่เก็บข้อมูล</span><span>ฟรี</span></div></div>`;
+  $("go").addEventListener("click",()=>{started=true;render()});
+}
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(el,to){if(still){el.textContent=baht(to);return}const t0=performance.now(),d=900;
+  const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=baht(Math.round(to*e));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function confetti(){if(still)return;const box=document.createElement("div");box.className="cf";
+  const cs=["#ffc03d","#1b4f9c","#2f74cf","#ffd76b","#8fd3f0"];
+  box.innerHTML=Array.from({length:60},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cs[i%5]};animation-duration:${1.6+Math.random()*1.6}s;animation-delay:${Math.random()*.4}s;transform:rotate(${Math.random()*180}deg)"></i>`).join("");
+  document.body.appendChild(box);setTimeout(()=>box.remove(),3800)}
+function answer(k,v){hist.push(k);P[k]=v;render()}
+
+function result(bar){
+  const {ok,need,soon}=evaluate(P),[who,wi]=WHO[P.who],sum=ok.reduce((a,r)=>a+r.amount,0);
+  const whoW=I[wi].replace('class="ph"','class="ph w"');
+  let h=bar+(ok.length
+   ?`<div class="hero2"><div class="who">${whoW}</div><p>${esc(who)}น่าจะได้ ${ok.length} สิทธิ์ รวมประมาณ</p><div class="big num"><span id="cu">0</span> <small>บาท/เดือน</small></div><p>หรือราว ${baht(sum*12)} บาทต่อปี</p></div>`
+   :`<div class="hero2 none"><p>ผลการเช็กสิทธิ์</p><div class="big num" style="font-size:24px;color:#fff">ยังไม่พบสิทธิ์ที่ตรงเงื่อนไข</div><p>ลองสอบถามเจ้าหน้าที่ เผื่อมีสวัสดิการอื่นของเทศบาล</p></div>`);
+  ok.forEach((r,n)=>{
+    h+=`<article class="ticket" style="animation-delay:${.08*n+.1}s"><div class="hd" style="background:${r.color}">${I[r.icon]}<div><h3>${esc(r.name)}</h3><span class="tag">${esc(r.tag)}</span></div><div class="amt">${baht(r.amount)}<small>บาท/เดือน</small></div></div>
+      <div class="perf"></div><div class="bd">${r.extras.map(x=>`<span class="extra">${esc(x)}</span>`).join("")}
+      <h4><span>เอกสารที่ต้องเตรียม</span><span class="cnt">เตรียมแล้ว 0/${r.documents.length}</span></h4><div class="meter"><b></b></div>
+      <div class="docs">${r.documents.map(d=>`<label><input type="checkbox"><span>${esc(d)}</span></label>`).join("")}</div>
+      <h4><span>ยื่นที่ไหน</span></h4><div class="place">${I.pin}<span>${esc(r.place)}</span></div>
+      ${(r.notes||[]).map(x=>`<div class="note"><b>!</b><span>${esc(x)}</span></div>`).join("")}</div></article>`});
+  for(const r of soon)h+=`<div class="soon"><strong>อีกไม่ถึงปีจะอายุครบ 60</strong><br>จะมีสิทธิ์${esc(r.name)} อย่าลืมไปลงทะเบียนล่วงหน้านะ</div>`;
+  for(const r of need)h+=`<div class="ask">${esc(r.name)}: ข้อมูลยังไม่พอ สอบถามได้ที่ ${esc(PLACE)}</div>`;
+  h+=`<p class="hint" style="margin-top:12px">ผลนี้เป็นการประเมินเบื้องต้น เจ้าหน้าที่จะยืนยันสิทธิ์เมื่อยื่นเอกสาร</p>`;
+  stepEl.innerHTML=h;
+  if(ok.length){countUp($("cu"),sum);confetti()}
+  stepEl.querySelectorAll(".ticket").forEach(t=>{const cs=[...t.querySelectorAll(".docs input")];
+    cs.forEach(c=>c.addEventListener("change",()=>{c.nextElementSibling.classList.toggle("done",c.checked);const k=cs.filter(x=>x.checked).length;
+      t.querySelector(".cnt").textContent=`เตรียมแล้ว ${k}/${cs.length}`;t.querySelector(".meter b").style.width=k/cs.length*100+"%"}))});
+}
+$("back").addEventListener("click",()=>{if(hist.length){delete P[hist.pop()]}else{started=false}render()});
+$("restart").addEventListener("click",()=>{P={};hist=[];started=true;render()});
+render();
+// PWA: ลงทะเบียน service worker เมื่อรันบนเว็บจริง (หน้าทดลองจะข้ามส่วนนี้)
+try{if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
